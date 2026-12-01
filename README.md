@@ -1,8 +1,8 @@
-# Fluxo — Painel Financeiro (Projeto Fintech FIAP)
+# FinanTech — Dashboard (Projeto Fintech FIAP)
 
-Tela de **painel financeiro** do Fluxo, uma fintech de controle de finanças pessoais.
-Mostra saldo, receitas, despesas, investimentos, gráfico mensal, cartão de crédito,
-últimas transações e metas de economia.
+Tela de **Dashboard** do FinanTech, recriada a partir do protótipo da Fase 2.
+Mostra saldo disponível, total de gastos, total de receitas, meta do mês,
+despesas por categoria, últimas movimentações e metas financeiras.
 
 ## Como abrir
 
@@ -13,14 +13,14 @@ Basta dar dois cliques em **`index.html`**. O Tailwind CSS já está compilado e
 
 - **HTML5** — estrutura da tela (`index.html`)
 - **Tailwind CSS** — layout, grid responsivo e estilização (`css/tailwind.css`)
-- **CSS** — identidade visual própria do Fluxo (`css/style.css`)
+- **CSS** — identidade visual própria do FinanTech (`css/style.css`)
 - Sem JavaScript
 
 ## Responsividade
 
 - **Celular:** cartões em uma coluna e barra de navegação fixa embaixo
 - **Tablet:** grade de 2 colunas
-- **Desktop:** menu lateral fixo e grade de até 4 colunas
+- **Desktop:** menu lateral à direita e grade de até 4 colunas
 
 ## Estrutura
 

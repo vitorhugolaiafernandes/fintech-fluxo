@@ -3,327 +3,371 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fluxo | Painel Financeiro</title>
+  <title>FinanTech | Dashboard</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <!-- Tailwind CSS compilado localmente (abre sem internet) -->
   <link rel="stylesheet" href="css/tailwind.css">
   <!-- Estilos próprios do projeto -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-areia min-h-screen">
+<body class="min-h-screen text-white">
 
-  <div class="flex min-h-screen">
-
-    <!-- ===== MENU LATERAL (desktop) ===== -->
-    <aside class="hidden lg:flex lg:flex-col w-64 bg-marinho-900 text-slate-300 p-6 fixed inset-y-0 left-0">
-      <a href="index.html" class="flex items-center gap-3 mb-10">
-        <img src="img/logo.svg" alt="Logo Fluxo" class="w-10 h-10">
-        <span class="text-2xl font-bold text-white">Fluxo</span>
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="border-b border-borda">
+    <div class="flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 py-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img src="img/logo.svg" alt="Logo FinanTech" class="w-9 h-9">
+        <span class="text-xl sm:text-2xl font-bold">FinanTech</span>
       </a>
 
-      <nav class="flex flex-col gap-1 text-sm font-medium">
-        <a href="#" class="menu-ativo flex items-center gap-3 px-4 py-3 rounded-xl">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
-          Início
-        </a>
-        <a href="#transacoes" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-marinho-800 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg>
-          Transações
-        </a>
-        <a href="#metas" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-marinho-800 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-          Metas
-        </a>
-        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-marinho-800 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
-          Investimentos
-        </a>
-        <a href="#cartao" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-marinho-800 hover:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          Cartões
-        </a>
-      </nav>
+      <label class="busca hidden md:flex items-center gap-3 px-5 py-2.5 flex-1 max-w-2xl">
+        <svg class="w-5 h-5 text-texto2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input type="search" placeholder="Buscar por descrição, categoria ou valor..." class="bg-transparent outline-none text-sm w-full">
+      </label>
 
-      <div class="mt-auto bg-marinho-800 rounded-2xl p-5">
-        <p class="text-white font-semibold mb-1">Dica do mês</p>
-        <p class="text-xs leading-relaxed">Separe 10% da renda assim que o salário cair. Pagar-se primeiro é o hábito que mais faz o dinheiro sobrar.</p>
-      </div>
-    </aside>
+      <a href="#" class="flex items-center gap-3 shrink-0">
+        <img src="img/avatar.svg" alt="Foto do usuário" class="w-10 h-10 rounded-full">
+        <span class="hidden sm:inline text-sm font-semibold">André Ferreira</span>
+        <svg class="hidden sm:block w-4 h-4 text-texto2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="flex">
 
     <!-- ===== CONTEÚDO PRINCIPAL ===== -->
-    <main class="flex-1 lg:ml-64 p-4 sm:p-6 lg:p-10">
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8">
 
-      <!-- Cabeçalho -->
-      <header class="flex items-center justify-between gap-4 mb-8">
-        <div class="flex items-center gap-3">
-          <img src="img/logo.svg" alt="Logo Fluxo" class="w-9 h-9 lg:hidden">
-          <div>
-            <p class="text-sm text-slate-500">Olá, bem-vindo de volta 👋</p>
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-marinho-900">Painel Financeiro</h1>
-          </div>
+      <!-- Saudação + período -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-bold">Olá, André!</h1>
+          <p class="text-texto2 mt-1">Aqui está um resumo das suas finanças.</p>
         </div>
-
-        <div class="flex items-center gap-3">
-          <label class="hidden md:flex items-center gap-2 bg-white rounded-xl px-4 py-2 shadow-sm">
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-            <input type="search" placeholder="Buscar transação" class="outline-none text-sm w-40 bg-transparent">
-          </label>
-          <button class="relative w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center" aria-label="Notificações">
-            <svg class="w-5 h-5 text-marinho-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
-            <span class="absolute top-2 right-2 w-2 h-2 bg-coral-500 rounded-full"></span>
-          </button>
-          <img src="img/avatar.svg" alt="Foto do usuário" class="w-10 h-10 rounded-xl">
-        </div>
-      </header>
-
-      <!-- Linha 1: saldo + resumo -->
-      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 mb-6">
-
-        <article class="card card-saldo md:col-span-2 xl:col-span-1">
-          <p class="text-sm text-slate-300">Saldo total</p>
-          <p class="text-3xl font-bold mt-2">R$ 12.480,35</p>
-          <p class="text-sm text-menta-400 mt-2">▲ 8,2% em relação a outubro</p>
-          <div class="flex gap-2 mt-6">
-            <a href="#" class="flex-1 text-center bg-menta-500 hover:bg-menta-400 text-white text-sm font-semibold py-2 rounded-xl">+ Receita</a>
-            <a href="#" class="flex-1 text-center bg-white/10 hover:bg-white/20 text-white text-sm font-semibold py-2 rounded-xl">− Despesa</a>
-          </div>
-        </article>
-
-        <article class="card flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-menta-100 text-menta-500 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500">Receitas do mês</p>
-            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold text-marinho-900 whitespace-nowrap">R$ 7.250,00</p>
-          </div>
-        </article>
-
-        <article class="card flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-coral-100 text-coral-500 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500">Despesas do mês</p>
-            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold text-marinho-900 whitespace-nowrap">R$ 4.318,90</p>
-          </div>
-        </article>
-
-        <article class="card flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
-          </div>
-          <div>
-            <p class="text-sm text-slate-500">Investido</p>
-            <p class="text-2xl xl:text-xl 2xl:text-2xl font-bold text-marinho-900 whitespace-nowrap">R$ 25.900,00</p>
-          </div>
-        </article>
+        <a href="#" class="card flex items-center gap-3 px-4 py-3 text-sm self-start sm:self-auto">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Outubro de 2025
+          <svg class="w-4 h-4 text-texto2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
       </section>
 
-      <!-- Linha 2: gráfico + cartão -->
-      <section class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-6 mb-6">
+      <!-- Cartões de resumo -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 mb-6">
 
-        <article class="card xl:col-span-2">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h2 class="text-lg font-bold text-marinho-900">Receitas x Despesas</h2>
-            <div class="flex items-center gap-4 text-xs text-slate-500">
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded barra-receita"></span> Receitas</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded barra-despesa"></span> Despesas</span>
+        <article class="card p-5">
+          <div class="flex items-center gap-4">
+            <div class="icone bg-verde">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6l9-3 1 3"/></svg>
             </div>
-          </div>
-
-          <!-- Gráfico de barras em CSS (alturas em %) -->
-          <div class="grafico flex items-end justify-between gap-2 sm:gap-4">
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 h-[70%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 h-[55%]"></div>
-              </div>
-              <span class="text-xs text-slate-500">Jul</span>
-            </div>
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 h-[75%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 h-[68%]"></div>
-              </div>
-              <span class="text-xs text-slate-500">Ago</span>
-            </div>
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 h-[72%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 h-[50%]"></div>
-              </div>
-              <span class="text-xs text-slate-500">Set</span>
-            </div>
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 h-[85%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 h-[62%]"></div>
-              </div>
-              <span class="text-xs text-slate-500">Out</span>
-            </div>
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 h-[92%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 h-[58%]"></div>
-              </div>
-              <span class="text-xs font-semibold text-marinho-900">Nov</span>
-            </div>
-            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-              <div class="flex items-end gap-1 h-full w-full justify-center">
-                <div class="barra barra-receita w-1/3 sm:w-4 opacity-40 h-[20%]"></div>
-                <div class="barra barra-despesa w-1/3 sm:w-4 opacity-40 h-[12%]"></div>
-              </div>
-              <span class="text-xs text-slate-500">Dez</span>
-            </div>
-          </div>
-        </article>
-
-        <article id="cartao" class="card">
-          <h2 class="text-lg font-bold text-marinho-900 mb-4">Meu cartão</h2>
-          <div class="cartao-credito rounded-2xl p-5 text-white flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="font-bold tracking-wide">Fluxo</span>
-              <span class="text-xs opacity-80">Crédito</span>
-            </div>
-            <div class="chip"></div>
             <div>
-              <p class="tracking-widest text-lg">•••• •••• •••• 4821</p>
-              <div class="flex justify-between text-xs mt-2 opacity-90">
-                <span>ANA SOUZA</span>
-                <span>09/29</span>
-              </div>
+              <p class="text-sm text-texto2">Saldo disponível</p>
+              <p class="text-2xl font-bold whitespace-nowrap">R$ 2.845,32</p>
             </div>
           </div>
-          <div class="mt-5">
-            <div class="flex justify-between text-sm mb-2">
-              <span class="text-slate-500">Limite usado</span>
-              <span class="font-semibold text-marinho-900">R$ 1.840 de R$ 5.000</span>
+          <p class="text-xs text-texto2 mt-4"><span class="text-verde font-semibold">▲ +12%</span> em relação ao mês anterior</p>
+        </article>
+
+        <article class="card p-5">
+          <div class="flex items-center gap-4">
+            <div class="icone bg-vermelho">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>
             </div>
-            <div class="progresso"><span class="w-[37%]"></span></div>
+            <div>
+              <p class="text-sm text-texto2">Total de gastos</p>
+              <p class="text-2xl font-bold whitespace-nowrap">R$ 1.154,68</p>
+            </div>
+          </div>
+          <p class="text-xs text-texto2 mt-4"><span class="text-vermelho font-semibold">▼ -8%</span> em relação ao mês anterior</p>
+        </article>
+
+        <article class="card p-5">
+          <div class="flex items-center gap-4">
+            <div class="icone bg-azul">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M12 9v8M9.5 11.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>
+            </div>
+            <div>
+              <p class="text-sm text-texto2">Total de receitas</p>
+              <p class="text-2xl font-bold whitespace-nowrap">R$ 4.000,00</p>
+            </div>
+          </div>
+          <p class="text-xs text-texto2 mt-4"><span class="text-verde font-semibold">▲ +15%</span> em relação ao mês anterior</p>
+        </article>
+
+        <article class="card p-5">
+          <div class="flex items-center gap-4">
+            <div class="icone bg-roxo">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            </div>
+            <div>
+              <p class="text-sm text-texto2">Meta do mês</p>
+              <p class="text-2xl font-bold whitespace-nowrap">R$ 3.000,00</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mt-4">
+            <div class="progresso"><span class="bg-roxo w-[38%]"></span></div>
+            <span class="text-sm font-semibold">38%</span>
           </div>
         </article>
       </section>
 
-      <!-- Linha 3: transações + metas -->
-      <section class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-6">
+      <!-- Despesas por categoria + últimas movimentações -->
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-5 mb-6">
 
-        <article id="transacoes" class="card xl:col-span-2">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-marinho-900">Últimas transações</h2>
-            <a href="#" class="text-sm font-semibold text-menta-500 hover:underline">Ver todas</a>
-          </div>
+        <article class="card p-6">
+          <h2 class="text-xl font-bold mb-6">Despesas por categoria</h2>
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="rosca">
+              <div class="rosca-centro">
+                <p class="text-lg font-bold">R$ 1.154,68</p>
+                <p class="text-xs text-texto2">Total de gastos</p>
+              </div>
+            </div>
 
-          <div class="overflow-x-auto">
-            <table class="tabela w-full text-sm text-left min-w-[520px]">
-              <thead>
-                <tr>
-                  <th class="py-3 pr-4">Descrição</th>
-                  <th class="py-3 pr-4">Categoria</th>
-                  <th class="py-3 pr-4 hidden sm:table-cell">Data</th>
-                  <th class="py-3 text-right">Valor</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Salário — Empresa XYZ</td>
-                  <td class="py-3 pr-4"><span class="tag bg-menta-100 text-menta-500">Renda</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">28/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-menta-500">+ R$ 6.500,00</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Supermercado</td>
-                  <td class="py-3 pr-4"><span class="tag bg-amber-100 text-amber-700">Alimentação</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">27/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-coral-500">− R$ 412,57</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Aluguel</td>
-                  <td class="py-3 pr-4"><span class="tag bg-blue-100 text-blue-700">Moradia</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">25/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-coral-500">− R$ 1.800,00</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Freelance — site</td>
-                  <td class="py-3 pr-4"><span class="tag bg-menta-100 text-menta-500">Renda</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">22/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-menta-500">+ R$ 750,00</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Streaming de música</td>
-                  <td class="py-3 pr-4"><span class="tag bg-purple-100 text-purple-700">Lazer</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">20/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-coral-500">− R$ 21,90</td>
-                </tr>
-                <tr>
-                  <td class="py-3 pr-4 font-medium text-marinho-900">Combustível</td>
-                  <td class="py-3 pr-4"><span class="tag bg-slate-200 text-slate-700">Transporte</span></td>
-                  <td class="py-3 pr-4 text-slate-500 hidden sm:table-cell">18/11/2026</td>
-                  <td class="py-3 text-right font-semibold text-coral-500">− R$ 230,00</td>
-                </tr>
-              </tbody>
-            </table>
+            <ul class="lista w-full text-sm">
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-verde"></span>
+                <span class="flex-1">Alimentação</span>
+                <span class="w-12 text-right text-texto2">32%</span>
+                <span class="w-24 text-right text-azul">R$ 369,48</span>
+              </li>
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-azul"></span>
+                <span class="flex-1">Transporte</span>
+                <span class="w-12 text-right text-texto2">20%</span>
+                <span class="w-24 text-right text-azul">R$ 230,98</span>
+              </li>
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-vermelho"></span>
+                <span class="flex-1">Lazer</span>
+                <span class="w-12 text-right text-texto2">15%</span>
+                <span class="w-24 text-right text-azul">R$ 173,20</span>
+              </li>
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-amarelo"></span>
+                <span class="flex-1">Moradia</span>
+                <span class="w-12 text-right text-texto2">12%</span>
+                <span class="w-24 text-right text-azul">R$ 138,56</span>
+              </li>
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-roxo"></span>
+                <span class="flex-1">Saúde</span>
+                <span class="w-12 text-right text-texto2">8%</span>
+                <span class="w-24 text-right text-azul">R$ 92,37</span>
+              </li>
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="bolinha bg-[#9FC3F0]"></span>
+                <span class="flex-1">Outros</span>
+                <span class="w-12 text-right text-texto2">13%</span>
+                <span class="w-24 text-right text-azul">R$ 150,13</span>
+              </li>
+            </ul>
           </div>
         </article>
 
-        <article id="metas" class="card">
-          <div class="flex items-center justify-between mb-5">
-            <h2 class="text-lg font-bold text-marinho-900">Metas</h2>
-            <a href="#" class="text-sm font-semibold text-menta-500 hover:underline">+ Nova</a>
+        <article id="movimentacoes" class="card p-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h2 class="text-lg sm:text-xl font-bold">Últimas movimentações</h2>
+            <a href="#" class="text-sm font-semibold text-verde hover:underline whitespace-nowrap">Ver todas →</a>
           </div>
 
-          <ul class="flex flex-col gap-5">
-            <li>
-              <div class="flex justify-between text-sm mb-2">
-                <span class="font-medium text-marinho-900">🛡️ Reserva de emergência</span>
-                <span class="text-slate-500">80%</span>
+          <ul class="lista">
+            <li class="flex items-center gap-4 py-3">
+              <div class="icone bg-verde">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
               </div>
-              <div class="progresso"><span class="w-[80%]"></span></div>
-              <p class="text-xs text-slate-500 mt-1">R$ 12.000 de R$ 15.000</p>
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold">Supermercado</p>
+                <p class="text-sm text-texto2">Alimentação</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-vermelho whitespace-nowrap">- R$ 184,32</p>
+                <p class="text-sm text-texto2">Hoje</p>
+              </div>
             </li>
-            <li>
-              <div class="flex justify-between text-sm mb-2">
-                <span class="font-medium text-marinho-900">✈️ Viagem de férias</span>
-                <span class="text-slate-500">45%</span>
+            <li class="flex items-center gap-4 py-3">
+              <div class="icone bg-azul">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5zM5 12h14"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M6 17v2M18 17v2"/></svg>
               </div>
-              <div class="progresso"><span class="w-[45%]"></span></div>
-              <p class="text-xs text-slate-500 mt-1">R$ 3.600 de R$ 8.000</p>
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold">Uber</p>
+                <p class="text-sm text-texto2">Transporte</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-vermelho whitespace-nowrap">- R$ 32,40</p>
+                <p class="text-sm text-texto2">Ontem</p>
+              </div>
             </li>
-            <li>
-              <div class="flex justify-between text-sm mb-2">
-                <span class="font-medium text-marinho-900">💻 Notebook novo</span>
-                <span class="text-slate-500">20%</span>
+            <li class="flex items-center gap-4 py-3">
+              <div class="icone bg-vermelho">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg>
               </div>
-              <div class="progresso"><span class="w-[20%]"></span></div>
-              <p class="text-xs text-slate-500 mt-1">R$ 1.000 de R$ 5.000</p>
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold">Netflix</p>
+                <p class="text-sm text-texto2">Lazer</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-vermelho whitespace-nowrap">- R$ 27,90</p>
+                <p class="text-sm text-texto2">Ontem</p>
+              </div>
+            </li>
+            <li class="flex items-center gap-4 py-3">
+              <div class="icone bg-verde-escuro">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold">Salário</p>
+                <p class="text-sm text-texto2">Receita</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-verde whitespace-nowrap">+ R$ 4.000,00</p>
+                <p class="text-sm text-texto2">28/09</p>
+              </div>
             </li>
           </ul>
         </article>
       </section>
 
-      <footer class="text-center text-xs text-slate-400 mt-10">
-        © 2026 Fluxo — Projeto Fintech FIAP
+      <!-- Metas financeiras -->
+      <section id="metas" class="card p-6">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9 text-verde shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            <div>
+              <h2 class="text-xl font-bold">Metas financeiras</h2>
+              <p class="text-sm text-texto2">Acompanhe o progresso dos seus objetivos.</p>
+            </div>
+          </div>
+          <a href="#" class="text-sm font-semibold text-verde hover:underline whitespace-nowrap">Ver todas →</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <article class="card p-5">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="icone bg-verde-escuro">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 11a7 6 0 0114 0v3l-2 2v3h-3v-2h-4v2H7v-3a6 6 0 01-2-5z"/><circle cx="15" cy="10" r=".8"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold">Reserva de emergência</p>
+                <p class="text-sm text-texto2">R$ 1.800,00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progresso"><span class="bg-verde w-[78%]"></span></div>
+              <span class="text-sm">78%</span>
+            </div>
+            <p class="text-xs text-texto2 mt-3">Faltam R$ 400,00</p>
+          </article>
+
+          <article class="card p-5">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="icone bg-azul">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 16l20-8-6 13-3-6-11 1z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold">Viagem</p>
+                <p class="text-sm text-texto2">R$ 2.500,00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progresso"><span class="bg-azul w-[42%]"></span></div>
+              <span class="text-sm">42%</span>
+            </div>
+            <p class="text-xs text-texto2 mt-3">Faltam R$ 1.450,00</p>
+          </article>
+
+          <article class="card p-5">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="icone bg-roxo">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold">Entrada do carro</p>
+                <p class="text-sm text-texto2">R$ 5.000,00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progresso"><span class="bg-roxo w-[60%]"></span></div>
+              <span class="text-sm">60%</span>
+            </div>
+            <p class="text-xs text-texto2 mt-3">Faltam R$ 2.000,00</p>
+          </article>
+
+          <article class="card p-5">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="icone bg-amarelo">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold">Faculdade</p>
+                <p class="text-sm text-texto2">R$ 8.000,00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="progresso"><span class="bg-amarelo w-[25%]"></span></div>
+              <span class="text-sm">25%</span>
+            </div>
+            <p class="text-xs text-texto2 mt-3">Faltam R$ 6.000,00</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-texto2 mt-10">
+        © 2025 FinanTech — Projeto Fintech FIAP
       </footer>
     </main>
+
+    <!-- ===== MENU LATERAL (desktop, à direita como no protótipo) ===== -->
+    <aside class="hidden lg:block w-60 shrink-0 border-l border-borda py-6 px-3">
+      <nav class="flex flex-col gap-1 text-sm font-medium text-texto2 sticky top-6">
+        <a href="#" class="menu-ativo flex items-center gap-3 px-4 py-3 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+          Início
+        </a>
+        <a href="#movimentacoes" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-painel hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Despesas
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-painel hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>
+          Categorias
+        </a>
+        <a href="#metas" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-painel hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+          Metas
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-painel hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>
+          Relatórios
+        </a>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-painel hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          Configurações
+        </a>
+      </nav>
+    </aside>
   </div>
 
-  <!-- ===== NAVEGAÇÃO INFERIOR (mobile/tablet) ===== -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-marinho-900 text-slate-400 flex justify-around py-3 text-xs z-10">
-    <a href="#" class="flex flex-col items-center gap-1 text-menta-400">
+  <!-- ===== NAVEGAÇÃO INFERIOR (celular e tablet) ===== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-painel border-t border-borda text-texto2 flex justify-around py-3 text-xs z-10">
+    <a href="#" class="flex flex-col items-center gap-1 text-verde">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
       Início
     </a>
-    <a href="#transacoes" class="flex flex-col items-center gap-1">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg>
-      Transações
+    <a href="#movimentacoes" class="flex flex-col items-center gap-1">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      Despesas
+    </a>
+    <a href="#" class="flex flex-col items-center gap-1">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>
+      Categorias
     </a>
     <a href="#metas" class="flex flex-col items-center gap-1">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
       Metas
     </a>
-    <a href="#cartao" class="flex flex-col items-center gap-1">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-      Cartões
+    <a href="#" class="flex flex-col items-center gap-1">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>
+      Relatórios
     </a>
   </nav>
 

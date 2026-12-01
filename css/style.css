@@ -1,130 +1,120 @@
 /* ============================================================
-   Fluxo — estilos próprios (complementam o Tailwind CSS)
-   Padrão visual: azul-marinho + verde-menta, cantos arredondados
+   FinanTech — estilos próprios (complementam o Tailwind CSS)
+   Padrão visual: fundo azul-marinho escuro, destaque verde-água,
+   cartões com borda sutil e cantos arredondados
    ============================================================ */
 
 :root {
-  --marinho: #0b1b32;
-  --menta: #10b981;
-  --coral: #f43f5e;
-  --texto: #1e293b;
-  --sombra: 0 10px 30px -12px rgba(11, 27, 50, 0.18);
+  --fundo: #06142b;
+  --painel: #0a1d38;
+  --borda: #17335a;
+  --verde: #1fd6a6;
 }
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--texto);
-}
-
-/* Cartões padrão do sistema */
-.card {
-  background: #ffffff;
-  border-radius: 1.25rem;
-  box-shadow: var(--sombra);
-  padding: 1.5rem;
-}
-
-/* Cartão de saldo com gradiente da marca */
-.card-saldo {
   background:
-    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.35) 0, transparent 45%),
-    linear-gradient(135deg, #12284a 0%, #0b1b32 100%);
+    radial-gradient(circle at 15% 0%, rgba(31, 214, 166, 0.07) 0, transparent 40%),
+    var(--fundo);
+}
+
+/* Cartão padrão do sistema */
+.card {
+  background: linear-gradient(180deg, #0c2242 0%, var(--painel) 100%);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+}
+
+/* Ícones quadrados coloridos */
+.icone {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   color: #ffffff;
 }
 
-/* Cartão de crédito virtual */
-.cartao-credito {
-  background: linear-gradient(135deg, #10b981 0%, #0e7a5a 100%);
-  aspect-ratio: 1.6 / 1;
-  position: relative;
-  overflow: hidden;
+.icone svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-.cartao-credito::after {
-  content: "";
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  right: -70px;
-  bottom: -90px;
+/* Gráfico de rosca (despesas por categoria) feito só com CSS */
+.rosca {
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+  background: conic-gradient(
+    #1fd6a6 0 32%,
+    #2f9bf5 32% 52%,
+    #f6b73c 52% 64%,
+    #f2506e 64% 79%,
+    #a35bf0 79% 87%,
+    #9fc3f0 87% 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.chip {
-  width: 42px;
-  height: 30px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #fde68a, #d97706);
+.rosca-centro {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: var(--painel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-/* Gráfico de barras feito só com CSS */
-.grafico {
-  height: 180px;
+.bolinha {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.barra {
-  border-radius: 8px 8px 4px 4px;
-  transition: opacity 0.2s ease;
-}
-
-.barra:hover {
-  opacity: 0.8;
-}
-
-.barra-receita {
-  background: var(--menta);
-}
-
-.barra-despesa {
-  background: #cbd5e1;
-}
-
-/* Barras de progresso das metas */
+/* Barras de progresso */
 .progresso {
-  height: 10px;
+  height: 0.6rem;
   border-radius: 999px;
-  background: #e2e8f0;
+  background: #143056;
   overflow: hidden;
+  flex: 1;
 }
 
 .progresso span {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--menta);
 }
 
-/* Tabela de transações */
-.tabela th {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #64748b;
-  font-weight: 600;
+/* Linhas divisórias das listas */
+.lista > * + * {
+  border-top: 1px solid var(--borda);
 }
 
-.tabela tbody tr {
-  border-top: 1px solid #eef2f7;
-}
-
-.tabela tbody tr:hover {
-  background: #f8fafc;
-}
-
-/* Etiquetas de categoria */
-.tag {
-  display: inline-block;
-  padding: 0.2rem 0.65rem;
+/* Campo de busca */
+.busca {
+  background: rgba(10, 29, 56, 0.8);
+  border: 1px solid var(--borda);
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
-/* Link ativo do menu */
+.busca input::placeholder {
+  color: #7f95b5;
+}
+
+/* Item ativo do menu */
 .menu-ativo {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
+  background: rgba(31, 214, 166, 0.14);
+  color: var(--verde);
 }
 
 /* Espaço para a barra de navegação inferior no celular */
