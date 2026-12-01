@@ -1,6 +1,6 @@
-# FinanTech — Dashboard (Projeto Fintech FIAP)
+# MoneyWise — Dashboard (Projeto Fintech FIAP)
 
-Tela de **Dashboard** do FinanTech, recriada a partir do protótipo da Fase 2.
+Tela de **Dashboard** do MoneyWise, recriada a partir do protótipo da Fase 2.
 Mostra saldo disponível, total de gastos, total de receitas, meta do mês,
 despesas por categoria, últimas movimentações e metas financeiras.
 
@@ -13,7 +13,7 @@ Basta dar dois cliques em **`index.html`**. O Tailwind CSS já está compilado e
 
 - **HTML5** — estrutura da tela (`index.html`)
 - **Tailwind CSS** — layout, grid responsivo e estilização (`css/tailwind.css`)
-- **CSS** — identidade visual própria do FinanTech (`css/style.css`)
+- **CSS** — identidade visual própria do MoneyWise (`css/style.css`)
 - Sem JavaScript
 
 ## Responsividade

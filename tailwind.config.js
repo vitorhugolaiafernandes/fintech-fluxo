@@ -1,4 +1,4 @@
-/** Configuração do Tailwind CSS — identidade visual do FinanTech */
+/** Configuração do Tailwind CSS — identidade visual do MoneyWise */
 module.exports = {
   content: ["./index.html"],
   theme: {
