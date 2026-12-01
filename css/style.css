@@ -1,0 +1,135 @@
+/* ============================================================
+   Fluxo — estilos próprios (complementam o Tailwind CSS)
+   Padrão visual: azul-marinho + verde-menta, cantos arredondados
+   ============================================================ */
+
+:root {
+  --marinho: #0b1b32;
+  --menta: #10b981;
+  --coral: #f43f5e;
+  --texto: #1e293b;
+  --sombra: 0 10px 30px -12px rgba(11, 27, 50, 0.18);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+}
+
+/* Cartões padrão do sistema */
+.card {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+/* Cartão de saldo com gradiente da marca */
+.card-saldo {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.35) 0, transparent 45%),
+    linear-gradient(135deg, #12284a 0%, #0b1b32 100%);
+  color: #ffffff;
+}
+
+/* Cartão de crédito virtual */
+.cartao-credito {
+  background: linear-gradient(135deg, #10b981 0%, #0e7a5a 100%);
+  aspect-ratio: 1.6 / 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.cartao-credito::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  bottom: -90px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chip {
+  width: 42px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fde68a, #d97706);
+}
+
+/* Gráfico de barras feito só com CSS */
+.grafico {
+  height: 180px;
+}
+
+.barra {
+  border-radius: 8px 8px 4px 4px;
+  transition: opacity 0.2s ease;
+}
+
+.barra:hover {
+  opacity: 0.8;
+}
+
+.barra-receita {
+  background: var(--menta);
+}
+
+.barra-despesa {
+  background: #cbd5e1;
+}
+
+/* Barras de progresso das metas */
+.progresso {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progresso span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--menta);
+}
+
+/* Tabela de transações */
+.tabela th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.tabela tbody tr {
+  border-top: 1px solid #eef2f7;
+}
+
+.tabela tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Etiquetas de categoria */
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Link ativo do menu */
+.menu-ativo {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+/* Espaço para a barra de navegação inferior no celular */
+@media (max-width: 1023px) {
+  main {
+    padding-bottom: 6rem;
+  }
+}

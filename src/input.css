@@ -1,0 +1,5 @@
+/* Entrada do Tailwind — compilada para css/tailwind.css com:
+   npx tailwindcss@3 -i src/input.css -o css/tailwind.css --minify */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
